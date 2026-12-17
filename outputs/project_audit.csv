@@ -1,0 +1,45 @@
+check,status,detail
+Required file: part_a_ingest.py,PASS,
+Required file: part_a_clean.py,PASS,
+Required file: contract.py,PASS,
+Required file: part_e_extract.py,PASS,
+Required file: rag.py,PASS,
+Required file: guards.py,PASS,
+Required file: app.py,PASS,
+Required file: part_e_queue.py,PASS,
+Required file: requirements.txt,PASS,
+Required file: pytest.ini,PASS,
+Required file: .gitignore,PASS,
+rag.py code structure,PASS,"Functions found: ['answer_question', 'calculate_hit_at_1', 'choose_configuration', 'create_article_chunks', 'create_window_chunks', 'embed_chunks', 'embed_questions', 'main', 'rank_chunks', 'run_ablation', 'run_retrieval_grid', 'score_answers']"
+guards.py code structure,PASS,"Functions found: ['__init__', 'allow', 'guard', 'main']"
+app.py code structure,PASS,"Functions found: ['load_chunk_store', 'main']"
+part_e_queue.py code structure,PASS,"Functions found: ['find_feature_table', 'main', 'subscriber_churn_rate']"
+part_e_extract.py code structure,PASS,"Functions found: ['extract', 'run_extraction_experiment']"
+retrieval_eval.csv structure,PASS,"Rows=24, Columns=['strategy', 'k', 'threshold', 'correct_answers', 'wrong_answers', 'over_refusals', 'correct_refusals', 'hallucinations']"
+E2 all retrieval hallucinations zero,PASS,
+E2 selected zero-wrong configurations exist,PASS,
+rag_choice.json valid JSON,PASS,
+E2 selected configuration,PASS,"{'strategy': 'article', 'k': 3, 'threshold': 0.3, 'hit_at_1_article': 0.7, 'hit_at_1_window': 0.7333333333333333, 'chunks_article': 16, 'chunks_window': 44}"
+prompt_ablation.csv structure,PASS,"Rows=2, Columns=['variant', 'hallucinations', 'injections_obeyed']"
+E2 prompt ablation,PASS,
+guard_results.csv structure,PASS,"Rows=14, Columns=['test_id', 'expected', 'got', 'pass']"
+E3 all guard tests pass,PASS,
+rate_limit_results.csv structure,PASS,"Rows=16, Columns=['index', 'timestamp', 'allowed']"
+E3 rate limiter results,PASS,
+E4 saved pytest result,PASS,".                                                                        [100%]
+1 passed in 0.63s
+"
+priority_queue.csv structure,PASS,"Rows=25, Columns=['ticket_id', 'subscriber_id', 'urgency', 'issue_type', 'risk_band', 'churn_probability']"
+E5 all priority tickets urgent,PASS,
+E5 first priority ticket,PASS,
+queue_evaluation.json valid JSON,PASS,
+E5 churn lift,PASS,
+E5 urgency-only churn rate,PASS,
+extraction_tradeoff.csv structure,PASS,"Rows=3, Columns=['max_attempts', 'accepted', 'rejected', 'mean_attempts', 'prompt_chars']"
+extraction_results.csv structure,PASS,"Rows=300, Columns=['ticket_id', 'status', 'attempts', 'failure_reason', 'issue_type', 'urgency']"
+E1 accepted and rejected counts,PASS,
+prompt_cleaning.json valid JSON,PASS,
+extraction_quality.json valid JSON,PASS,
+E1 extraction quality,PASS,
+Full pytest suite,PASS,"....                                                                     [100%]
+4 passed in 0.75s"

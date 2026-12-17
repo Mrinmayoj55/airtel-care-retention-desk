@@ -1,3 +1,9 @@
+
+# SQLite ROUND uses half-away-from-zero rounding, whereas
+# pandas uses half-to-even rounding. Therefore, some q08
+# values can differ by exactly 0.01 between the engines.
+# Numeric comparisons use a tolerance of 0.01 + 1e-9.
+
 import pandas as pd
 import sqlite3
 import duckdb
