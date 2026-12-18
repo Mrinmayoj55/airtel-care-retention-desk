@@ -335,9 +335,12 @@ The results suggest that prioritizing tickets using both urgency and customer ch
 
 The trade-off is that the risk-aware queue contains fewer distinct subscribers than the urgency-only queue. It also depends on the quality and reliability of the churn predictions. Incorrect risk estimates could cause some customers who need attention to receive lower priority.
 
+The risk-aware ordering pushes these 17 Low-band tickets below higher-risk tickets, even though they may still represent customers with genuine service issues.
+
 Overall, I would prefer risk-aware prioritization because it helps the retention team focus its limited resources on urgent customer issues involving subscribers with higher predicted churn risk.
 
 I would choose urgency-only prioritization when strict service-level agreements, safety concerns or critical service outages require tickets to be handled strictly by urgency, regardless of predicted churn risk.
+
 
 ## 11. Trade-off Ledger
 
